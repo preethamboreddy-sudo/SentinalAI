@@ -11,6 +11,7 @@ from app.core.database import Base
 if TYPE_CHECKING:
     from app.models.ai_analysis import AIAnalysis
     from app.models.control import Control
+    from app.models.verification import VerificationRun
 
 
 class PolicyStatus(str, enum.Enum):
@@ -37,3 +38,4 @@ class Policy(Base):
 
     controls: Mapped[list["Control"]] = relationship(back_populates="policy", cascade="all, delete-orphan")
     ai_analyses: Mapped[list["AIAnalysis"]] = relationship(back_populates="policy", cascade="all, delete-orphan")
+    verification_runs: Mapped[list["VerificationRun"]] = relationship(back_populates="policy", cascade="all, delete-orphan")

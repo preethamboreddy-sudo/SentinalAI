@@ -23,7 +23,7 @@ export function MissionControlView() {
   }, []);
 
   const countLabel = controlCount === null ? "Policy controls are awaiting operational verification." : `${controlCount} controls are awaiting operational verification.`;
-  const entrance = (delay: number) => ({ initial: reduceMotion ? false : { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.34, delay: reduceMotion ? 0 : delay, ease: "easeOut" } });
+  const entrance = (delay: number) => ({ initial: reduceMotion ? false : { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.34, delay: reduceMotion ? 0 : delay, ease: "easeOut" as const } });
 
   return <div className="space-y-6">
     <motion.section {...entrance(0)} className="sentinel-panel p-6 md:p-8"><div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between"><div className="max-w-xl space-y-3"><p className="text-xs font-medium uppercase tracking-wider text-sentinel-emerald">Mission Brief</p><h2 className="text-xl font-semibold tracking-tight md:text-2xl">Your trust workspace is ready</h2><p className="text-sm leading-7 text-muted-foreground">SentinelAI has learned your governance requirements. {countLabel}</p><div className="inline-flex items-center gap-2 rounded-lg border border-sentinel-emerald/20 bg-sentinel-emerald/5 px-3 py-2 text-xs"><span className="size-2 rounded-full bg-sentinel-emerald"/><span className="font-medium text-sentinel-emerald">Policy intelligence</span><span className="text-muted-foreground">{controlCount === null ? "Control count unavailable" : `${controlCount} controls extracted`}</span></div></div><CompliancePulse controlCount={controlCount}/></div></motion.section>

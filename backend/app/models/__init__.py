@@ -3,3 +3,4 @@ from app.models.control import Control, ControlStatus, RiskSeverity, Verificatio
 from app.models.evidence_requirement import EvidenceRequirement, EvidenceRequirementStatus, EvidenceSource, EvidenceType
 from app.models.policy import Policy, PolicyStatus
 from app.models.risk import Risk, RiskStatus
+from app.models.verification import VerificationResult, VerificationResultStatus, VerificationRun, VerificationRunSource, VerificationRunStatus

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from app.models.evidence_requirement import EvidenceRequirement
     from app.models.policy import Policy
     from app.models.risk import Risk
+    from app.models.verification import VerificationResult
 
 
 class RiskSeverity(str, enum.Enum):
@@ -57,3 +58,4 @@ class Control(Base):
     policy: Mapped["Policy"] = relationship(back_populates="controls")
     risks: Mapped[list["Risk"]] = relationship(back_populates="control", cascade="all, delete-orphan")
     evidence_requirements: Mapped[list["EvidenceRequirement"]] = relationship(back_populates="control", cascade="all, delete-orphan")
+    verification_results: Mapped[list["VerificationResult"]] = relationship(back_populates="control", cascade="all, delete-orphan")

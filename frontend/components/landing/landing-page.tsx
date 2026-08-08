@@ -40,7 +40,7 @@ const FLOW_STEPS = [
 
 export function LandingPage() {
   const reduceMotion = useReducedMotion();
-  const heroEntrance = (delay: number) => ({ initial: reduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.36, delay: reduceMotion ? 0 : delay, ease: "easeOut" } });
+  const heroEntrance = (delay: number) => ({ initial: reduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.36, delay: reduceMotion ? 0 : delay, ease: "easeOut" as const } });
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-sm">
