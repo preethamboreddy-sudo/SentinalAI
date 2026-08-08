@@ -1,0 +1,8 @@
+export type RiskSeverity = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW" | "UNKNOWN";
+export type VerificationMethod = "AUTOMATED" | "MANUAL" | "HYBRID" | "UNKNOWN";
+export type VerificationSource = "GITHUB" | "HUMAN_REVIEW" | "VENDOR" | "DOCUMENT" | "PROCESS" | "UNKNOWN";
+export type SourceReference = { policy_id: string; page?: number | null; section?: string | null; source_text: string };
+export type Control = { id: string; policy_id: string; control_id: string; title: string; description: string; responsibility?: string | null; owner?: string | null; applicability?: string | null; risk?: string | null; risk_severity: RiskSeverity; evidence_required?: string | null; verification_method: VerificationMethod; verification_source: VerificationSource; monitoring_method?: string | null; confidence: number; source_reference: SourceReference; status: "DRAFT" | "REVIEW_REQUIRED" | "ACTIVE" | "INACTIVE" };
+export type Risk = { id: string; control_id: string; title: string; severity: RiskSeverity; status: "OPEN" | "MITIGATED" | "ACCEPTED" | "CLOSED" };
+export type EvidenceRequirement = { id: string; control_id: string; title: string; evidence_type: "DOCUMENT" | "CONFIGURATION" | "LOG" | "RECORD" | "SCREENSHOT" | "ATTESTATION" | "UNKNOWN"; source: "SYSTEM" | "HUMAN" | "VENDOR" | "PROCESS" | "DOCUMENT" | "UNKNOWN"; required: boolean; status: "REQUIRED" | "PENDING" | "AVAILABLE" | "REVIEWED" | "REJECTED" };
+export type AIAnalysis = { id: string; policy_id: string; status: "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED"; model?: string | null; analysis_version?: string | null; error_message?: string | null };

@@ -1,0 +1,4 @@
+export type Policy = { id:string; title:string; original_filename:string; file_type:"pdf"|"docx"|"txt"; file_size:number; status:"UPLOADING"|"PROCESSING"|"READY"|"FAILED"; processing_error?:string; created_at:string; updated_at:string };
+const API=process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+async function checked(r:Response){if(!r.ok){const body=await r.json().catch(()=>null);throw new Error(body?.detail||"SentinelAI couldn't process this document.")}return r.json()}
+export const policiesApi={list:()=>fetch(`${API}/api/policies`,{cache:"no-store"}).then(checked) as Promise<Policy[]>,upload:(file:File)=>{const data=new FormData();data.append("file",file);return fetch(`${API}/api/policies`,{method:"POST",body:data}).then(checked) as Promise<Policy>},content:(id:string)=>fetch(`${API}/api/policies/${id}/content`).then(checked) as Promise<{extracted_text:string}>};

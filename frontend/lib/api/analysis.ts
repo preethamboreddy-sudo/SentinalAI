@@ -1,0 +1,5 @@
+export type AnalysisControl = { id:string; control_id:string; title:string; description:string; responsibility?:string|null; owner?:string|null; risk?:string|null; risk_severity:string; evidence_required?:string|null; verification_method:string; verification_source:string; confidence:number; source_reference:{policy_id:string;page?:number|null;section?:string|null;source_text:string} };
+export type PolicyAnalysis = { id:string; status:string; controls:AnalysisControl[]; risks:unknown[]; evidence_requirements:unknown[] };
+const API=process.env.NEXT_PUBLIC_API_URL??"http://localhost:8000";
+async function checked(r:Response){if(!r.ok){const b=await r.json().catch(()=>null);throw new Error(b?.detail||"SentinelAI could not analyze this policy.")}return r.json()}
+export const analysisApi={analyze:(id:string)=>fetch(`${API}/api/policies/${id}/analyze`,{method:"POST"}).then(checked),get:(id:string)=>fetch(`${API}/api/policies/${id}/analysis`,{cache:"no-store"}).then(checked) as Promise<PolicyAnalysis>};
